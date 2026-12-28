@@ -975,7 +975,13 @@ body.collapsed .sb-top .sb-user{padding:6px}
 .plm-b{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:1100px;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
 .plm-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 16px;border-bottom:1px solid var(--line)}.plm-h .mut{flex:1;min-width:200px;font-size:13px}
 .plm-i{overflow:auto;padding:12px;background:#e9edf3}.plm-i img{display:block;width:100%;height:auto;border-radius:8px}
-.cx-bar{gap:10px 14px}.cx-bar .pv-l{margin-right:-4px}
+/* baris tombol tabel perbandingan: kolom label | pilihan | aksi (rata kanan), semua tinggi 36px biar sejajar */
+.cx-t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 16px;align-items:start;margin:16px 0 14px}
+.cx-t .pv-l{line-height:36px;white-space:nowrap}.cx-m,.cx-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}.cx-r{flex-wrap:nowrap;justify-content:flex-end}
+.cx-t .seg{height:36px;align-items:stretch}.cx-t .seg button{padding-top:0;padding-bottom:0}.cx-t .cx-k{grid-column:2/-1}.cx-t .cx-k .ychip{height:36px}
+.cx-r>button{height:36px;padding:0 13px;gap:7px;border-radius:11px;font-size:13px;white-space:nowrap}.cx-r>button svg{width:16px;height:16px;flex:none;margin:0}
+@media (max-width:1180px){.cx-t{grid-template-columns:auto minmax(0,1fr)}.cx-r{grid-column:2;justify-content:flex-start;flex-wrap:wrap}}
+@media (max-width:700px){.cx-t{grid-template-columns:minmax(0,1fr)}.cx-r{grid-column:1}.cx-t .pv-l{line-height:1.4}.cx-t .cx-dl.pv-l{margin-top:6px}.cx-m>*{flex:1 1 100%}.cx-t .seg,.cx-t .cx-r>button{height:44px}.cx-t .seg button{flex:1 0 auto}.cx-r>button{flex:1 1 calc(50% - 8px);justify-content:center}}
 
 /* analisa part */
 .kdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--c1)}
@@ -1395,7 +1401,7 @@ section{scroll-margin-top:130px}
 /* ===== mode presentasi (layar penuh) ===== */
 body.presenting{overflow:hidden}
 .card.present{position:fixed;inset:0;z-index:120;margin:0;border-radius:0;max-width:none;width:100vw;height:100vh;overflow:auto;padding:14px max(20px,env(safe-area-inset-left,0px)) 12px;display:flex;flex-direction:column;gap:10px;background:var(--card);opacity:1!important;transform:none!important}
-.card.present .cx-bar .pj-dl>:not(#cmpFull),.card.present #cmpFull{display:none}
+.card.present .cx-dl,.card.present #cmpFull{display:none}.card.present .cx-t{margin:0}
 .card.present .card-h .s{display:none}
 .card.present .tbl-wrap{max-height:none!important;overflow:visible;flex:none}
 .card.present .tbl-wrap.pr-scroll{overflow:auto;max-height:calc(100vh - 150px)!important}
@@ -3290,7 +3296,6 @@ body:not(.collapsed) .nav-grp.solo .nav-sub{display:none}.nav-grp.solo .gn,.nav-
 
 @media (max-width:820px){.sk-tabs.pt-bar{flex-wrap:wrap}.sk-tabs.pt-bar button{flex:1 1 auto;height:44px;padding:0 13px;font-size:13px}
   .btn-ghost.sm,.wchip{min-height:36px}}
-@media (max-width:700px){.cx-bar .pj-dl{flex-wrap:wrap}.cx-bar .pj-dl>*{flex:1 1 calc(50% - 8px);justify-content:center}}
 
 /* v324 head office libur: banner di atas halaman + pop up biru (bukan merah, ini info) */
 .hl-bar{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);color:var(--text)}
@@ -3632,7 +3637,7 @@ html[data-theme="light"] :is(.top .ibtn,.top .hbtn:not(.btn-y),.tu-btn,#nav .nav
 </style>
 </head>
 <body>
-<script>window.APPV="20261228221949"</script>
+<script>window.APPV="20261228222439"</script>
 <div id="login-root"></div>
 <div class="loader" id="loader"><div class="ld-deco" aria-hidden="true"><i style="left:2%;--d:11s;--w:-12s;--k:2px"></i><i class="y" style="left:7%;--d:17s;--w:-3s;--k:3px"></i><i style="left:18%;--d:17s;--w:-6s;--k:2px"></i><i style="left:22%;--d:15s;--w:-2s;--k:3px"></i><i class="y" style="left:29%;--d:15s;--w:-1s;--k:2px"></i><i style="left:42%;--d:9s;--w:-12s;--k:2px"></i><i style="left:49%;--d:9s;--w:-4s;--k:3px"></i><i class="y" style="left:52%;--d:17s;--w:-3s;--k:3px"></i><i style="left:61%;--d:11s;--w:-3s;--k:3px"></i><i style="left:66%;--d:17s;--w:-2s;--k:2px"></i><i class="y" style="left:75%;--d:16s;--w:-13s;--k:3px"></i><i style="left:81%;--d:16s;--w:-11s;--k:3px"></i><i style="left:87%;--d:11s;--w:-7s;--k:2px"></i><i class="y" style="left:96%;--d:17s;--w:-15s;--k:3px"></i></div><div class="ld-card"><div class="l3" aria-hidden="true"><i class="l3-g"></i><i class="l3-rp" id="ldRipple"></i><i class="l3-p"></i><i class="l3-p b"></i><i class="l3-sh"></i><div class="l3-w"><div class="l3-o"><i class="l3-r"></i><div class="l3-sp"><span class="l3-a" style="--a:0deg"><span class="l3-s"><span class="l3-t"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></svg></span></span></span><span class="l3-a" style="--a:120deg"><span class="l3-s"><span class="l3-t y"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="14" height="9" rx="2"/><path d="M21 11v3M8 11v3M12 11v3"/></svg></span></span></span><span class="l3-a" style="--a:240deg"><span class="l3-s"><span class="l3-t"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.500"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></span></span></span></div></div><div class="l3-f"><div class="l3-c"><i class="l3-e" style="--z:-7px"></i><i class="l3-e" style="--z:-5px"></i><i class="l3-e" style="--z:-3px"></i><i class="l3-e" style="--z:-1px"></i><i class="l3-e" style="--z:1px"></i><i class="l3-e" style="--z:3px"></i><i class="l3-e" style="--z:5px"></i><i class="l3-e" style="--z:7px"></i><span class="l3-k"><span class="mk mk-b"></span></span><span class="l3-k i"><span class="mk mk-i"></span></span></div></div></div></div><div class="ld-logos"><span class="mk mk-bw"></span><i></i><span class="ld-im"><span class="mk mk-i"></span><span class="mk mk-iw"></span></span></div><div class="ld-hi" id="ldHi" hidden></div><div class="ld-t" id="ldText">Mohon Tunggu Ya Gaes, Sebentar Lagi Data Akan Muncul</div><div class="ld-pg"><div class="ld-bar"><i id="ldFill"></i></div><b id="ldPct">0%</b></div><p class="ld-er" id="ldStep" role="status">Nyiapin halaman...</p><button type="button" class="run-go ld-run" data-run="login">Main game sambil nunggu</button><button type="button" class="btn-ghost sm" id="ldRetry" hidden style="margin-top:12px">Kelamaan? Coba lagi</button></div></div>
 <script>
@@ -3931,11 +3936,14 @@ s.style.color='#f87171';s.style.whiteSpace='normal';setTimeout(chk,3000)},8000)}
         </div>
         <div class="card fade" id="cmpCard">
           <div class="card-h"><div><h3>Tabel perbandingan per cabang</h3><div class="s">Klik judul kolom buat urutin. Arahkan kursor ke judul kolom buat liat rumusnya. Garis kecil = tren 6 bulan, panah = 3 bulan terakhir vs sebelumnya.</div></div>
-            <div class="ctrls"><button class="hchip" id="cmpHpp" aria-pressed="false"></button><select class="sel mob" id="cmpSortM" aria-label="Urutkan cabang"><option value="es|-1">Urut: estimasi sales</option><option value="ep|-1">Urut: capaian target</option><option value="gsp|-1">Urut: paling naik</option><option value="gsp|1">Urut: paling turun</option><option value="ach|1">Urut: capaian terendah</option></select><div class="colchips dsk" id="cmpCols"></div>
-              <div class="seg" id="cmpGroup"><button data-v="brand">Brand</button><button data-v="area">Area</button><button data-v="none">Tanpa grup</button></div>
-              <div class="seg dsk" id="cmpNum"><button data-v="0">Ringkas</button><button data-v="1">Angka penuh</button></div></div></div>
-          <div class="pl-bar cx-bar"><span class="pv-l">Ambil tabel</span><div class="seg" id="cxIsi"><button data-v="all" class="on">Gabung 3 tabel</button><button data-v="cab">Cabang</button><button data-v="svc">Kategori service</button><button data-v="dev">Kategori device</button></div>
-            <div class="pj-dl"><button type="button" class="btn-ghost pr-go" id="cmpFull" title="Mode presentasi: tabel memenuhi layar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Layar penuh</button><button type="button" class="btn-ro sm cp" id="cxImg"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Salin gambar</button><button type="button" class="btn-ghost" id="cxPng"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>Unduh gambar</button><button type="button" class="btn-ro pdf sm" id="cxPdf"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>PDF</button></div></div>
+          </div>
+          <div class="cx-t">
+            <span class="pv-l">Tampilan</span><div class="cx-m"><select class="sel mob" id="cmpSortM" aria-label="Urutkan cabang"><option value="es|-1">Urut: estimasi sales</option><option value="ep|-1">Urut: capaian target</option><option value="gsp|-1">Urut: paling naik</option><option value="gsp|1">Urut: paling turun</option><option value="ach|1">Urut: capaian terendah</option></select><div class="seg" id="cmpGroup"><button data-v="brand">Brand</button><button data-v="area">Area</button><button data-v="none">Tanpa grup</button></div>
+              <div class="seg dsk" id="cmpNum"><button data-v="0">Ringkas</button><button data-v="1">Angka penuh</button></div></div>
+            <div class="cx-r"><button class="hchip" id="cmpHpp" aria-pressed="false"></button><button type="button" class="btn-ghost pr-go" id="cmpFull" title="Mode presentasi: tabel memenuhi layar"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Layar penuh</button></div>
+            <span class="pv-l dsk">Kolom</span><div class="colchips dsk cx-k" id="cmpCols"></div>
+            <span class="pv-l cx-dl">Ambil tabel</span><div class="cx-m cx-dl"><div class="seg" id="cxIsi"><button data-v="all" class="on">Gabung 3 tabel</button><button data-v="cab">Cabang</button><button data-v="svc">Kategori service</button><button data-v="dev">Kategori device</button></div></div>
+            <div class="cx-r cx-dl"><button type="button" class="btn-ro sm cp" id="cxImg"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Salin gambar</button><button type="button" class="btn-ghost" id="cxPng"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>Unduh gambar</button><button type="button" class="btn-ro pdf sm" id="cxPdf"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>PDF</button></div></div>
           <div class="tbl-wrap" style="max-height:660px" id="cmpTbl"></div>
         </div>
         <div class="card fade">
@@ -4289,10 +4297,10 @@ s.style.color='#f87171';s.style.whiteSpace='normal';setTimeout(chk,3000)},8000)}
         <div class="stack ops-body" hidden>
           <div class="in-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="hsQ" placeholder="Cari nama barang atau supplier, contoh: lcd redmi 10" autocomplete="off" aria-label="Cari HPP supplier"></div>
           <div class="fbar"><select class="sel" id="hsSup" aria-label="Supplier"></select><div class="seg" id="hsSort"><button data-v="nama" class="on">Nama A-Z</button><button data-v="murah">Termurah</button><button data-v="baru">Update terbaru</button></div><button type="button" class="btn-ghost sm" id="hsXls">Excel</button></div>
-          <div class="wc-kpi" id="hsKpi"></div>
-          <div class="card fade" id="mgC"><div class="card-h"><div><h3>Margin tipis, perlu naik harga</h3><div class="s" id="mgS"><i class="skl1" role="status" aria-label="Lagi dimuat"></i></div></div><div class="ctrls"><select class="sel" id="mgT" aria-label="Batas margin"><option value="10">Margin di bawah 10%</option><option value="20">Margin di bawah 20%</option><option value="30">Margin di bawah 30%</option><option value="40">Margin di bawah 40%</option></select><button type="button" class="btn-ghost sm" id="mgXls">Excel</button></div></div><div class="tbl-wrap" id="mgB"></div><button type="button" class="btn-ghost more" id="mgMore" hidden></button></div>
           <div class="card fade"><div class="card-h"><div><h3 id="hsH">Daftar HPP supplier</h3><div class="s" id="hsS">-</div></div></div>
             <div class="tbl-wrap" id="hsTbl"></div><button type="button" class="btn-ghost more" id="hsMore" hidden>Tampilkan 200 lagi</button></div>
+          <div class="wc-kpi" id="hsKpi"></div>
+          <div class="card fade" id="mgC"><div class="card-h"><div><h3>Margin tipis, perlu naik harga</h3><div class="s" id="mgS"><i class="skl1" role="status" aria-label="Lagi dimuat"></i></div></div><div class="ctrls"><select class="sel" id="mgT" aria-label="Batas margin"><option value="10">Margin di bawah 10%</option><option value="20">Margin di bawah 20%</option><option value="30">Margin di bawah 30%</option><option value="40">Margin di bawah 40%</option></select><button type="button" class="btn-ghost sm" id="mgXls">Excel</button></div></div><div class="tbl-wrap" id="mgB"></div><button type="button" class="btn-ghost more" id="mgMore" hidden></button></div>
         </div>
       </section>
 <section id="pricelist">
